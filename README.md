@@ -68,6 +68,8 @@ sippo-developer/
 └── package.json            # Frontend dependencies dan script
 ```
 
+Dokumentasi arsitektur teknis tersedia di [docs/architecture.md](docs/architecture.md).
+
 Dokumentasi analisis dan desain sistem tersedia di:
 
 ➡️ [sippo-system-analyst](https://github.com/sippo-project/sippo-system-analyst)
