@@ -123,18 +123,6 @@ php artisan serve
 
 Aplikasi tersedia di `http://localhost:8000`.
 
-## 🧪 Testing
-
-```bash
-php artisan test
-```
-
-Atau gunakan script Composer:
-
-```bash
-composer test
-```
-
 ## 🔒 Keamanan
 
 Jangan commit file atau data sensitif berikut:
