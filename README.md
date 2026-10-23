@@ -152,18 +152,6 @@ git status
 git diff --cached
 ```
 
-## 🌿 Alur Kontribusi
-
-```text
-feat/*  fix/*  docs/*  test/*  refactor/*  chore/*
-                         ↓
-                      develop
-                         ↓
-                       main
-```
-
-Gunakan branch sesuai jenis pekerjaan dan sertakan test atau dokumentasi yang relevan dalam Pull Request.
-
 ## 👥 Tim
 
 - 📋 PM — Project Management
