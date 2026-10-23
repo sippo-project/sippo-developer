@@ -54,18 +54,26 @@ Tujuan utama repository ini adalah menyediakan fondasi aplikasi yang:
 
 ```text
 sippo-developer/
-├── app/                    # Model, controller, provider, dan business logic
-├── bootstrap/              # Bootstrap aplikasi Laravel
-├── config/                 # Konfigurasi aplikasi
-├── database/               # Factory, migration, dan seeder
-├── public/                 # Entry point dan asset publik
-├── resources/              # View, CSS, dan JavaScript
-├── routes/                 # Definisi route aplikasi
-├── storage/                # File runtime aplikasi
-├── tests/                  # Feature test dan unit test
-├── artisan                 # Laravel command-line interface
-├── composer.json           # PHP dependencies dan script
-└── package.json            # Frontend dependencies dan script
+├── app/
+│   ├── Modules/             # Capability bisnis per modul
+│   │   ├── Auth/            # Autentikasi dan akses pengguna
+│   │   ├── User/            # Pengelolaan pengguna
+│   │   ├── Organization/    # Organisasi dan struktur tim
+│   │   └── Pengajuan/       # Proses pengajuan
+│   ├── Shared/              # Kode reusable lintas modul
+│   └── Providers/           # Service provider Laravel
+├── bootstrap/               # Bootstrap aplikasi Laravel
+├── config/                  # Konfigurasi aplikasi
+├── database/                # Factory, migration, dan seeder
+├── resources/views/modules/ # View yang dikelompokkan per modul
+├── public/                  # Entry point dan asset publik
+├── routes/                  # Definisi route aplikasi
+├── storage/                 # File runtime aplikasi
+├── tests/                   # Feature test dan unit test
+├── docs/                    # Dokumentasi teknis
+├── artisan                  # Laravel command-line interface
+├── composer.json            # PHP dependencies dan script
+└── package.json             # Frontend dependencies dan script
 ```
 
 Dokumentasi arsitektur teknis tersedia di [docs/architecture.md](docs/architecture.md).
