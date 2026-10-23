@@ -153,9 +153,3 @@ Repository ini berada pada tahap fondasi awal pengembangan. Struktur aplikasi, k
 ## 📜 License
 
 Project ini bersifat private dan penggunaannya terbatas untuk tim Sippo.
-
-<div align="center">
-
-Made with ❤️ by the Sippo Team
-
-</div>
