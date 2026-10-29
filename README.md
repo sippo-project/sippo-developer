@@ -1,155 +1,126 @@
 <div align="center">
 
-# 🚀 Sippo
+# SIPPO
 
 ### Sistem Informasi Pengajuan dan Pengelolaan Operasional
 
-Aplikasi monolith Laravel untuk mendukung proses bisnis Sippo dalam satu platform yang terstruktur, aman, dan mudah dikembangkan.
+Satu ruang digital untuk membantu tim bekerja lebih tertata dan berkolaborasi dalam proses operasional.
 
-[![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
-[![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Tests](https://img.shields.io/badge/tests-PHPUnit-6C4BFF?logo=php&logoColor=white)](https://phpunit.de/)
-[![Private](https://img.shields.io/badge/repository-private-333333?logo=github&logoColor=white)](https://github.com/sippo-project/sippo-developer)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Supabase](https://img.shields.io/badge/Supabase-backend-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com/)
+[![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel)](https://vercel.com/)
 
 </div>
 
 ---
 
-## ✨ Tentang Sippo
+## Tentang SIPPO
 
-Sippo dibangun sebagai aplikasi Laravel monolith yang menggabungkan backend, frontend, dan akses database dalam satu project. Repository ini berisi implementasi teknis aplikasi yang dikembangkan secara kolaboratif oleh tim PM, System Analyst, Developer, QA, dan Designer.
+SIPPO adalah aplikasi yang sedang dibangun untuk mendukung pengajuan dan pengelolaan operasional. Repository ini menjadi fondasi teknis untuk pengembangan web menggunakan Next.js dan TypeScript.
 
-Tujuan utama repository ini adalah menyediakan fondasi aplikasi yang:
+> Status saat ini: fondasi Next.js tersedia. Fitur bisnis, autentikasi, dan skema data Supabase belum diimplementasikan.
 
-- 🧩 Terstruktur dan mengikuti konvensi Laravel
-- 🔐 Aman terhadap kebocoran konfigurasi dan credential
-- 🧪 Mudah diuji dan diverifikasi
-- 📈 Siap dikembangkan secara bertahap
-- 🤝 Mendukung kerja tim lintas peran
+## Tech stack
 
-## 🛠️ Tech Stack
-
-| Komponen | Teknologi |
+| Bagian | Teknologi |
 | --- | --- |
-| Framework | Laravel 13.x |
-| Runtime | PHP 8.3+ |
-| Database | PostgreSQL |
-| Frontend | Blade dan komponen Laravel; pendekatan dapat berkembang sesuai kebutuhan fitur |
-| Testing | PHPUnit melalui Laravel Test Suite |
-| Dependency management | Composer dan npm |
+| Bahasa | TypeScript |
+| Framework | Next.js App Router |
+| Backend dan database | Supabase |
+| Hosting/deploy | Vercel |
+| Package manager | npm |
 
-## 📦 Fitur Utama
+## Gambaran arsitektur
 
-> Fitur produk akan ditambahkan secara bertahap berdasarkan hasil analisis dan requirement yang telah disetujui.
-
-- 🏗️ Fondasi aplikasi Laravel monolith
-- 🗃️ Struktur migration, model, dan database yang siap dikembangkan
-- 🌐 Routing dan view Laravel
-- ✅ Automated testing dengan PHPUnit
-- ⚙️ Konfigurasi environment melalui `.env`
-- 📚 Dokumentasi teknis yang terhubung dengan repository System Analyst
-
-## 🧭 Arsitektur Repository
-
-```text
-sippo-developer/
-├── app/
-│   ├── Modules/             # Capability bisnis per modul
-│   │   ├── Auth/            # Autentikasi dan akses pengguna
-│   │   ├── User/            # Pengelolaan pengguna
-│   │   ├── Organization/    # Organisasi dan struktur tim
-│   │   └── Pengajuan/       # Proses pengajuan
-│   ├── Shared/              # Kode reusable lintas modul
-│   └── Providers/           # Service provider Laravel
-├── bootstrap/               # Bootstrap aplikasi Laravel
-├── config/                  # Konfigurasi aplikasi
-├── database/                # Factory, migration, dan seeder
-├── resources/views/modules/ # View yang dikelompokkan per modul
-├── public/                  # Entry point dan asset publik
-├── routes/                  # Definisi route aplikasi
-├── storage/                 # File runtime aplikasi
-├── tests/                   # Feature test dan unit test
-├── docs/                    # Dokumentasi teknis
-├── artisan                  # Laravel command-line interface
-├── composer.json            # PHP dependencies dan script
-└── package.json             # Frontend dependencies dan script
+```mermaid
+flowchart LR
+    U[Pengguna] -->|HTTPS| V[Vercel]
+    V --> N[Next.js App Router<br/>TypeScript]
+    N -->|Supabase client<br/>via server| S[Supabase]
+    S --> DB[(Postgres)]
+    S --> AU[Supabase Auth<br/>jika diperlukan]
+    S --> ST[Supabase Storage<br/>jika diperlukan]
+    GH[GitHub repository] -->|Integrasi deploy| V
 ```
 
-Dokumentasi analisis dan desain sistem tersedia di:
+Supabase client server-side ada di `src/lib/supabase/server.ts`. Ia membaca URL dan publishable/anon key dari environment saat fungsi dipanggil; tanpa nilai tersebut, aplikasi tetap bisa dibangun, tetapi panggilan ke Supabase akan menampilkan kesalahan konfigurasi. Jangan pernah menaruh `service_role` key di variabel `NEXT_PUBLIC_*` atau mengirimkannya ke browser.
 
-➡️ [sippo-system-analyst](https://github.com/sippo-project/sippo-system-analyst)
-
-## 🚀 Quick Start
+## Menjalankan secara lokal
 
 ### Prasyarat
 
-- PHP 8.3 atau lebih baru
-- Composer
-- Node.js dan npm
-- PostgreSQL
+- Node.js 20.9 atau lebih baru (sesuai kebutuhan Next.js 16)
+- npm
+- Project Supabase hanya diperlukan bila mulai menghubungkan data
 
 ### Instalasi
 
 ```bash
 git clone https://github.com/sippo-project/sippo-developer.git
 cd sippo-developer
-
-composer install
-cp .env.example .env
-php artisan key:generate
+npm ci
+cp .env.example .env.local
 ```
 
-Atur koneksi PostgreSQL pada `.env`, kemudian jalankan migration:
+Isi `.env.local` jika project Supabase sudah tersedia:
 
-```bash
-php artisan migrate
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-publishable-or-anon-key
 ```
 
-Install dan build asset frontend:
+Jalankan server pengembangan:
 
 ```bash
-npm install
+npm run dev
+```
+
+Buka [http://localhost:3000](http://localhost:3000).
+
+Perintah lain:
+
+```bash
+npm run lint
 npm run build
+npm start
 ```
 
-Jalankan aplikasi secara lokal:
+## Deploy ke Vercel
 
-```bash
-php artisan serve
+1. Import repository `sippo-project/sippo-developer` ke Vercel.
+2. Pilih framework preset **Next.js** (juga dinyatakan di `vercel.json`).
+3. Tambahkan `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY` di Vercel Project Settings → Environment Variables saat integrasi Supabase diperlukan.
+4. Deploy. Vercel dapat membuat preview deployment untuk perubahan branch/PR sesuai integrasi GitHub yang diaktifkan.
+
+Jangan commit `.env.local`, token, database password, atau Supabase `service_role` key. Gunakan pengaturan environment Vercel untuk setiap environment.
+
+## Struktur penting
+
+```text
+sippo-developer/
+├── app/                    # Route, layout, dan UI Next.js
+├── src/lib/supabase/       # Client Supabase server-side
+├── public/                 # Asset statis
+├── .env.example            # Nama variabel, tanpa kredensial
+├── next.config.ts
+├── package.json
+├── vercel.json
+└── README.md
 ```
 
-Aplikasi tersedia di `http://localhost:8000`.
+## Dokumentasi dan koordinasi
 
-## 🔒 Keamanan
+Dokumen analisis dan desain sistem berada di repository terpisah:
 
-Jangan commit file atau data sensitif berikut:
+- [sippo-system-analyst](https://github.com/sippo-project/sippo-system-analyst)
 
-- `.env`
-- API key, token, password, dan private key
-- Database lokal atau file runtime
-- `vendor/` dan `node_modules/`
-- Log, cache, dan hasil build
+Requirement dan fitur produk mengikuti keputusan tim serta dokumentasi yang disetujui. Jangan menganggap kartu kapabilitas pada halaman awal sebagai fitur yang sudah berjalan.
 
-Gunakan `.env.example` sebagai template konfigurasi. Periksa perubahan sebelum commit dengan:
+## Kontribusi
 
-```bash
-git status
-git diff --cached
-```
+Kerjakan perubahan pada branch terpisah dan ajukan Pull Request ke branch integrasi organisasi sesuai aturan tim. Pastikan `npm run lint` dan `npm run build` lolos sebelum meminta review.
 
-## 👥 Tim
+## Lisensi
 
-- 📋 PM — Project Management
-- 🧠 SA — System Analyst
-- 💻 Developer — Frontend dan Backend
-- 🧪 QA — Quality Assurance
-- 🎨 Designer — UI/UX
-
-## 📄 Status Project
-
-Repository ini berada pada tahap fondasi awal pengembangan. Struktur aplikasi, konfigurasi dasar, dan test bawaan Laravel telah tersedia. Requirement dan fitur berikutnya mengikuti dokumentasi System Analyst serta keputusan tim.
-
-## 📜 License
-
-Project ini bersifat private dan penggunaannya terbatas untuk tim Sippo.
+Repository ini bersifat private dan digunakan oleh tim SIPPO.
