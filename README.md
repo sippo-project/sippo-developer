@@ -95,19 +95,66 @@ npm start
 
 Jangan commit `.env.local`, token, database password, atau Supabase `service_role` key. Gunakan pengaturan environment Vercel untuk setiap environment.
 
-## Struktur penting
+## Struktur folder
 
 ```text
 sippo-developer/
-├── app/                    # Route, layout, dan UI Next.js
-├── src/lib/supabase/       # Client Supabase server-side
-├── public/                 # Asset statis
-├── .env.example            # Nama variabel, tanpa kredensial
+├── app/                         # Routing dan kerangka halaman Next.js
+│   ├── layout.tsx               # Root layout dan metadata
+│   ├── page.tsx                 # Route beranda (/)
+│   └── globals.css              # Gaya global
+├── src/
+│   ├── features/                # UI dan logika yang khusus untuk satu fitur
+│   │   └── home/                # Implementasi halaman beranda
+│   │       ├── HomePage.tsx
+│   │       └── HomePage.module.css
+│   └── shared/                  # Kode yang digunakan lintas fitur
+│       ├── components/          # Komponen UI bersama
+│       ├── hooks/               # React hooks bersama
+│       ├── lib/
+│       │   └── supabase/        # Integrasi Supabase server-side
+│       ├── types/               # Tipe TypeScript bersama
+│       └── utils/               # Fungsi utilitas bersama
+├── public/                      # Aset statis
+├── .env.example                 # Template variabel, tanpa kredensial
 ├── next.config.ts
 ├── package.json
 ├── vercel.json
 └── README.md
 ```
+
+`app/` berisi file routing sesuai konvensi Next.js. Implementasi fitur ditempatkan di `src/features/<nama-fitur>/`; kode yang benar-benar dipakai lintas fitur masuk ke `src/shared/`. Tambahkan folder fitur seperti `auth/`, `organization/`, `submissions/`, atau `operations/` saat mulai mengerjakannya, bukan sebagai placeholder kosong. Alias `@/` mengarah ke `src/`.
+
+Di dalam sebuah fitur, letakkan komponen, style, dan logika spesifik fitur secara berdekatan. Pindahkan kode ke `shared/` hanya ketika ada pemakaian lintas fitur.
+
+**Konvensi penamaan:** folder fitur menggunakan `kebab-case`; komponen React menggunakan `PascalCase.tsx`; hook menggunakan `useNama.ts`; utilitas dan modul non-React menggunakan `camelCase.ts`.
+
+Contoh pengembangan berikutnya (belum dibuat):
+
+```text
+src/features/organization/
+├── components/
+├── hooks/
+├── services/
+└── types.ts
+```
+
+Buat subfolder di dalam fitur hanya saat ada file yang membutuhkannya; tidak perlu membuat struktur kosong terlebih dahulu.
+
+**Aturan dependensi:** fitur boleh menggunakan `shared/`, tetapi `shared/` tidak boleh mengimpor dari fitur. Dengan begitu, kode bersama tidak bergantung pada detail satu fitur.
+
+Konfigurasi TypeScript `@/*` menunjuk ke `src/*`; contoh impor: `import { createClient } from "@/shared/lib/supabase/server"`.
+
+#### Lokasi penting
+
+| Jenis kode | Lokasi |
+| --- | --- |
+| URL, layout, metadata | `app/` |
+| Halaman beranda | `src/features/home/` |
+| Fitur domain | `src/features/<nama-fitur>/` |
+| Komponen/hook/utilitas lintas fitur | `src/shared/` |
+| Integrasi Supabase server-side | `src/shared/lib/supabase/` |
+| Gambar dan aset statis | `public/` |
 
 ## Dokumentasi dan koordinasi
 
