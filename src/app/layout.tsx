@@ -1,15 +1,32 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata } from 'next';
+import { DM_Sans, Manrope } from 'next/font/google';
+import './globals.css';
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+});
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: "SIPPO — Sistem Informasi Pengajuan dan Pengelolaan Operasional",
+  title: 'SIPPO — Sistem Informasi Pengajuan dan Pengelolaan Operasional',
   description:
-    "SIPPO sedang dibangun untuk mendukung pengajuan dan pengelolaan operasional dalam satu alur yang jelas.",
+    'SIPPO sedang dibangun untuk mendukung pengajuan dan pengelolaan operasional dalam satu alur yang jelas.',
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="id">
+    <html
+      lang='id'
+      data-theme='sippo'
+      className={`${dmSans.variable} ${manrope.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

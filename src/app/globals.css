@@ -1,1 +1,64 @@
-:root{color-scheme:light;background:#f7f8f4;color:#18251f;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh}a:focus-visible{outline:3px solid #72953c;outline-offset:4px}::selection{background:#d9edae;color:#173d32}
+@import 'tailwindcss';
+@plugin 'daisyui';
+
+/* Token dari docs/design/style.css (:root). */
+@plugin 'daisyui/theme' {
+  name: 'sippo';
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #d0dcf4;
+  --color-base-300: #e8edf3;
+  --color-base-content: #1c2b3d;
+  --color-primary: #2864dc;
+  --color-primary-content: #ffffff;
+  --color-secondary: #142b4a;
+  --color-secondary-content: #ffffff;
+  --color-accent: #eaf1ff;
+  --color-accent-content: #2864dc;
+  --color-neutral: #1c2b3d;
+  --color-neutral-content: #ffffff;
+  --color-info: #2864dc;
+  --color-info-content: #ffffff;
+  --color-success: #16865c;
+  --color-success-content: #ffffff;
+  --color-warning: #c17a19;
+  --color-warning-content: #ffffff;
+  --color-error: #c34b4b;
+  --color-error-content: #ffffff;
+}
+
+@theme {
+  --color-muted: #78879a;
+  --font-sans: var(--font-dm-sans), Arial, sans-serif;
+  --font-heading: var(--font-manrope), var(--font-dm-sans), sans-serif;
+}
+
+/* Legacy global rules (sebelum Tailwind). Hapus saat HomePage dimigrasi. */
+@layer base {
+  :root {
+    color-scheme: light;
+    background: #f7f8f4;
+    color: #18251f;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+  a:focus-visible {
+    outline: 3px solid #72953c;
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: #d9edae;
+    color: #173d32;
+  }
+}
