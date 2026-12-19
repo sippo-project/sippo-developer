@@ -52,14 +52,14 @@ export function DataTable<T>({
 }: DataTableProps<T>) {
   return (
     <div className={cn('overflow-x-auto', className)}>
-      <table className='table rounded-none text-left text-caption whitespace-nowrap'>
+      <table className='table border-collapse rounded-none text-left text-caption whitespace-nowrap'>
         <thead>
           <tr className='border-b-0'>
             {columns.map((column) => (
               <th
                 key={column.key}
                 scope='col'
-                className='bg-surface-soft px-[11px] py-3 text-tiny font-bold text-table-head'
+                className='border-b-0 bg-surface-soft px-[11px] py-3 text-tiny font-bold text-table-head'
               >
                 {column.header}
               </th>

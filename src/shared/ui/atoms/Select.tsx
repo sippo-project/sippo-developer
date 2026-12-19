@@ -11,7 +11,7 @@ export interface SelectOption {
 export type SelectSize = 'md' | 'compact';
 
 const sizeClass: Record<SelectSize, string> = {
-  md: 'h-10 rounded-field pl-3',
+  md: 'h-[42px] rounded-field pl-3',
   compact: 'h-[38px] rounded-lg pl-3 text-caption font-semibold text-strong',
 };
 
