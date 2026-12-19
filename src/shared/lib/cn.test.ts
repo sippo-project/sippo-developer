@@ -8,4 +8,12 @@ describe('cn', () => {
   it('class Tailwind yang bentrok dimenangkan yang terakhir', () => {
     expect(cn('px-2 text-sm', 'px-4')).toBe('text-sm px-4');
   });
+
+  it('ukuran teks kustom tidak bentrok dengan warna teks', () => {
+    expect(cn('text-tiny', 'text-primary')).toBe('text-tiny text-primary');
+  });
+
+  it('ukuran teks kustom bentrok dengan ukuran teks lain', () => {
+    expect(cn('text-caption', 'text-xs')).toBe('text-xs');
+  });
 });

@@ -30,7 +30,7 @@ export function Pill({
   return (
     <span
       className={cn(
-        'inline-block leading-none whitespace-nowrap',
+        'inline-block leading-[normal] whitespace-nowrap',
         variantClass[variant],
         toneClass[tone],
         className

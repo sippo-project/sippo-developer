@@ -19,7 +19,7 @@ export function Badge({ tone, children, className }: BadgeProps) {
   return (
     <span
       className={cn(
-        'badge h-auto rounded-selector border-0 px-[9px] py-[5px] text-micro leading-none font-bold whitespace-nowrap',
+        'badge h-auto rounded-selector border-0 px-[9px] py-[5px] text-micro leading-[normal] font-bold whitespace-nowrap',
         toneClass[tone],
         className
       )}

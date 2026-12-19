@@ -50,6 +50,9 @@
   --text-title: 15px;
   --text-heading: 17px;
   --text-display: 27px;
+  /* Prototype memakai line-height normal (bawaan browser), bukan skala Tailwind. */
+  --text-xs--line-height: normal;
+  --text-sm--line-height: normal;
 
   /* Teks */
   --color-muted: #78879a;
@@ -141,6 +144,7 @@
 
 @layer base {
   html {
+    line-height: normal;
     scroll-behavior: smooth;
   }
   body {

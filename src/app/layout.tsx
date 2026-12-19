@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       data-theme='sippo'
       className={`${dmSans.variable} ${manrope.variable}`}
     >
-      <body className='bg-base-200 font-sans text-sm text-base-content antialiased'>
+      <body className='bg-base-200 font-sans text-sm text-base-content'>
         {children}
       </body>
     </html>

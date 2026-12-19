@@ -59,7 +59,10 @@ export function Sidebar({ brand, navLabel, navItems, footer }: SidebarProps) {
                 active && 'bg-secondary-content/9 text-secondary-content'
               )}
             >
-              <span className='flex w-[18px] justify-center' aria-hidden='true'>
+              <span
+                className='flex h-[22px] w-[18px] items-center justify-center'
+                aria-hidden='true'
+              >
                 {item.icon}
               </span>
               {item.label}
