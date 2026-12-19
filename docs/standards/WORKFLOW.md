@@ -41,6 +41,7 @@ Contoh: `feat(submissions): tambah form pengajuan baru`.
 - Merge hanya bila CI hijau dan minimal satu reviewer approve.
 - Perubahan schema: jalankan workflow **DB migrate** ke environment yang sesuai sebelum/bersamaan merge (lihat `docs/standards/DEPLOYMENT.md`).
 - Judul PR mengikuti format commit.
+- Strategi merge: **merge commit** (squash dan rebase dinonaktifkan di pengaturan repo). Riwayat commit PR dipertahankan, dan PR rilis `development → production` memakai merge commit agar kedua branch berbagi riwayat yang sama. Pastikan tiap commit di PR sudah mengikuti format commit.
 - Body: ringkasan perubahan, cara verifikasi, screenshot untuk perubahan UI.
 
 ## Quality gate (lokal = CI)
