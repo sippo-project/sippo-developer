@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIPPO - Prototype Antarmuka</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">S</div>
+      <p class="eyebrow">SISTEM INFORMASI OPERASIONAL</p>
+      <h1>Masuk ke SIPPO</h1>
+      <p class="muted">Silakan masuk menggunakan akun yang telah terdaftar.</p>
+      <label>Nama Pengguna</label>
+      <input type="text" placeholder="Masukkan nama pengguna">
+      <label>Kata Sandi</label>
+      <input type="password" placeholder="Masukkan kata sandi">
+      <a class="primary-btn full" href="#dashboard">Masuk</a>
+      <p class="tiny muted">Prototype antarmuka — data pada tampilan ini merupakan contoh.</p>
+    </div>
+  </section>
+
+  <div id="dashboard" class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark small">S</span><span><b>SIPPO</b><small>Operasional Supermarket</small></span></a>
+      <div class="nav-label">MENU UTAMA</div>
+      <nav>
+        <a href="#dashboard" class="nav-link"><span>▦</span> Dashboard</a>
+        <a href="#pengajuan" class="nav-link"><span>＋</span> Form Pengajuan</a>
+        <a href="#store-manager" class="nav-link"><span>✓</span> Persetujuan</a>
+        <a href="#pemeriksaan-it" class="nav-link"><span>▤</span> Pemeriksaan IT</a>
+        <a href="#persetujuan-akhir" class="nav-link"><span>▣</span> Persetujuan Akhir</a>
+        <a href="#admin" class="nav-link"><span>⚙</span> Pengelolaan Data</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="profile"><div class="avatar">AD</div><div><b>Admin Demo</b><small>Administrator</small></div></div>
+        <a href="#login" class="logout">↪ Keluar</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><span class="breadcrumb">SIPPO /</span> <b>Ruang Kerja</b></div>
+        <div class="top-user"><span class="status-dot"></span> Sistem Operasional <div class="avatar">AD</div></div>
+      </header>
+
+      <section class="page" id="dashboard-page">
+        <div class="page-heading">
+          <div><p class="eyebrow">RUANG KERJA SIPPO</p><h1>Dashboard</h1><p class="muted">Informasi dan menu ditampilkan berdasarkan hak akses pengguna.</p></div>
+          <div class="role-preview"><label for="role-switch">Pratinjau dashboard role</label><select id="role-switch"><option value="divisi">User Divisi</option><option value="manager">Store Manager</option><option value="it">IT Department</option><option value="admin" selected>Admin</option><option value="superadmin">Superadmin</option></select></div>
+        </div>
+
+        <div class="role-dashboard" data-role="divisi" hidden>
+          <div class="role-intro"><div><span class="role-tag">USER DIVISI</span><h2>Ringkasan Pengajuan Saya</h2><p class="muted">Pantau pengajuan ATK dan aset dari divisi serta cabang Anda.</p></div><a href="#pengajuan" class="primary-btn">＋ Buat Pengajuan</a></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon blue">▤</div><p>Total Pengajuan Saya</p><strong>8</strong><small>Periode berjalan</small></article>
+            <article class="stat-card"><div class="stat-icon orange">◷</div><p>Menunggu Pemeriksaan</p><strong>2</strong><small>Menunggu Store Manager</small></article>
+            <article class="stat-card"><div class="stat-icon green">✓</div><p>Disetujui</p><strong>5</strong><small>Pengajuan disetujui</small></article>
+            <article class="stat-card"><div class="stat-icon red">↻</div><p>Perlu Perbaikan</p><strong>1</strong><small>Periksa catatan revisi</small></article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><h2>Riwayat Pengajuan Saya</h2><p class="muted">Pengguna hanya melihat pengajuan dari divisinya sendiri.</p></div><a href="#pengajuan" class="text-link">Buat pengajuan +</a></div>
+            <div class="table-wrap"><table><thead><tr><th>ID Pengajuan</th><th>Barang</th><th>Kategori</th><th>Tanggal</th><th>Status</th></tr></thead><tbody>
+              <tr><td>#REQ-0261</td><td>Kertas A4</td><td>ATK</td><td>12 Nov 2026</td><td><span class="badge waiting">Menunggu</span></td></tr>
+              <tr><td>#REQ-0254</td><td>Pulpen</td><td>ATK</td><td>08 Nov 2026</td><td><span class="badge approved">Disetujui</span></td></tr>
+              <tr><td>#REQ-0248</td><td>Kursi kerja</td><td>Aset</td><td>05 Nov 2026</td><td><span class="badge revision">Perlu revisi</span></td></tr>
+            </tbody></table></div>
+          </article>
+        </div>
+
+        <div class="role-dashboard" data-role="manager" hidden>
+          <div class="role-intro"><div><span class="role-tag">STORE MANAGER</span><h2>Ringkasan Pemeriksaan Cabang</h2><p class="muted">Tinjau pengajuan dari berbagai divisi di cabang yang menjadi tanggung jawab Anda.</p></div><a href="#store-manager" class="primary-btn">Periksa Pengajuan →</a></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon orange">◷</div><p>Menunggu Ditinjau</p><strong>12</strong><small>Perlu keputusan</small></article>
+            <article class="stat-card"><div class="stat-icon green">✓</div><p>Disetujui</p><strong>32</strong><small>Periode berjalan</small></article>
+            <article class="stat-card"><div class="stat-icon red">↻</div><p>Perlu Revisi</p><strong>4</strong><small>Menunggu perbaikan</small></article>
+            <article class="stat-card"><div class="stat-icon blue">▤</div><p>Total Divisi</p><strong>6</strong><small>Dalam cabang Anda</small></article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><h2>Pengajuan Menunggu Keputusan</h2><p class="muted">Hanya pengajuan dari cabang yang dikelola.</p></div><a href="#store-manager" class="text-link">Lihat semua →</a></div>
+            <div class="table-wrap"><table><thead><tr><th>ID</th><th>Divisi</th><th>Barang</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>
+              <tr><td>#REQ-0261</td><td>Kasir</td><td>Kertas struk</td><td>20 roll</td><td><span class="badge waiting">Menunggu</span></td></tr>
+              <tr><td>#REQ-0260</td><td>Gudang</td><td>Rak penyimpanan</td><td>2 unit</td><td><span class="badge waiting">Menunggu</span></td></tr>
+              <tr><td>#REQ-0257</td><td>Administrasi</td><td>Tinta printer</td><td>3 unit</td><td><span class="badge waiting">Menunggu</span></td></tr>
+            </tbody></table></div>
+          </article>
+        </div>
+
+        <div class="role-dashboard" data-role="it" hidden>
+          <div class="role-intro"><div><span class="role-tag">IT DEPARTMENT</span><h2>Ringkasan Tiket dan Pemeriksaan</h2><p class="muted">Pantau tiket cabang, penyesuaian jumlah berdasarkan stok, dan pencatatan persetujuan Finance.</p></div><a href="#pemeriksaan-it" class="primary-btn">Buka Pemeriksaan IT →</a></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon blue">▤</div><p>Tiket Cabang</p><strong>18</strong><small>Tiket terbentuk</small></article>
+            <article class="stat-card"><div class="stat-icon orange">◷</div><p>Perlu Pemeriksaan Stok</p><strong>5</strong><small>Menunggu IT</small></article>
+            <article class="stat-card"><div class="stat-icon purple">▣</div><p>Menunggu Catatan Finance</p><strong>3</strong><small>Persetujuan manual</small></article>
+            <article class="stat-card"><div class="stat-icon green">✓</div><p>Approval Final</p><strong>10</strong><small>Selesai diproses</small></article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><h2>Daftar Tiket Cabang</h2><p class="muted">Tiket terbentuk otomatis dari pengajuan yang disetujui Store Manager.</p></div><a href="#pemeriksaan-it" class="text-link">Lihat pemeriksaan →</a></div>
+            <div class="table-wrap"><table><thead><tr><th>Nomor Tiket</th><th>Cabang</th><th>Jumlah Item</th><th>Tahap</th><th>Status</th></tr></thead><tbody>
+              <tr><td>#TKT-BDG-011</td><td>Bandung</td><td>18 item</td><td>Pemeriksaan stok</td><td><span class="badge waiting">Menunggu</span></td></tr>
+              <tr><td>#TKT-CMH-008</td><td>Cimahi</td><td>12 item</td><td>Pencatatan Finance</td><td><span class="badge revision">Proses</span></td></tr>
+              <tr><td>#TKT-GRT-004</td><td>Garut</td><td>9 item</td><td>Approval final</td><td><span class="badge approved">Selesai</span></td></tr>
+            </tbody></table></div>
+          </article>
+        </div>
+
+        <div class="role-dashboard" data-role="admin">
+          <div class="role-intro"><div><span class="role-tag">ADMIN</span><h2>Ringkasan Pengelolaan Sistem</h2><p class="muted">Kelola master data dan pantau aktivitas SIPPO sesuai kewenangan Admin.</p></div><a href="#admin" class="primary-btn">Kelola Data →</a></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon blue">♙</div><p>Pengguna Terdaftar</p><strong>48</strong><small>Seluruh role</small></article>
+            <article class="stat-card"><div class="stat-icon green">⌂</div><p>Cabang</p><strong>8</strong><small>Terdaftar di sistem</small></article>
+            <article class="stat-card"><div class="stat-icon orange">▤</div><p>Divisi</p><strong>24</strong><small>Data master divisi</small></article>
+            <article class="stat-card"><div class="stat-icon purple">◷</div><p>Periode Aktif</p><strong>1</strong><small>Pengajuan tanggal 1–10</small></article>
+          </div>
+          <div class="content-grid">
+            <article class="panel"><div class="panel-heading"><div><h2>Aktivitas Sistem Terbaru</h2><p class="muted">Ringkasan audit trail pengguna.</p></div><a href="#admin" class="text-link">Lihat audit trail →</a></div>
+              <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Pengguna</th><th>Aktivitas</th></tr></thead><tbody>
+                <tr><td>12 Nov 2026, 09:15</td><td>Store Manager</td><td>Menyetujui #REQ-0260</td></tr>
+                <tr><td>12 Nov 2026, 08:42</td><td>User Divisi</td><td>Mengirim #REQ-0261</td></tr>
+              </tbody></table></div>
+            </article>
+            <article class="panel"><h2>Akses Admin</h2><p class="muted">Admin mengelola master data, role, periode, dan riwayat aktivitas. Pengelolaan akun Superadmin memiliki prosedur khusus.</p><div class="info-divider"></div><a href="#admin" class="text-link">Buka pengelolaan data →</a></article>
+          </div>
+        </div>
+
+        <div class="role-dashboard" data-role="superadmin" hidden>
+          <div class="role-intro"><div><span class="role-tag super-tag">SUPERADMIN</span><h2>Kontrol Sistem Tingkat Tertinggi</h2><p class="muted">Superadmin merupakan satu akun khusus yang dipegang tim IT.</p></div><a href="#admin" class="primary-btn">Lihat Pengelolaan →</a></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon purple">♛</div><p>Akun Superadmin</p><strong>1</strong><small>Satu akun khusus</small></article>
+            <article class="stat-card"><div class="stat-icon blue">♙</div><p>Pengguna Terdaftar</p><strong>48</strong><small>Seluruh role</small></article>
+            <article class="stat-card"><div class="stat-icon green">⌂</div><p>Cabang</p><strong>8</strong><small>Terdaftar di sistem</small></article>
+            <article class="stat-card"><div class="stat-icon orange">◷</div><p>Periode Aktif</p><strong>1</strong><small>Periode berjalan</small></article>
+          </div>
+          <article class="panel"><h2>Ketentuan Akun Superadmin</h2><p class="muted">Superadmin memiliki kendali penuh atas sistem. Perubahan atau penghapusan akun Superadmin tidak dilakukan melalui pengelolaan akun biasa, tetapi hanya melalui prosedur khusus tim IT.</p></article>
+        </div>
+        <div class="note">Seluruh angka dan data pada dashboard merupakan ilustrasi untuk prototype, bukan data operasional sebenarnya.</div>
+      </section>
+
+      <section class="page" id="pengajuan">
+        <div class="page-heading"><div><p class="eyebrow">USER DIVISI</p><h1>Form Pengajuan Barang</h1><p class="muted">Ajukan kebutuhan operasional berupa ATK atau aset untuk cabang.</p></div><span class="period-pill">Periode input: 1–10</span></div>
+        <div class="form-layout">
+          <article class="panel form-panel"><div class="panel-heading"><div><h2>Informasi Pengajuan</h2><p class="muted">Lengkapi data kebutuhan barang</p></div><span class="step">01 / 02</span></div>
+            <div class="form-grid">
+              <div class="field"><label>Cabang</label><select><option>Cabang Bandung</option></select></div>
+              <div class="field"><label>Divisi</label><select><option>Administrasi</option><option>Kasir</option><option>Gudang</option></select></div>
+              <div class="field"><label>Kategori Barang</label><select><option>ATK</option><option>Aset</option></select></div>
+              <div class="field"><label>Nama Barang</label><input placeholder="Contoh: Kertas A4"></div>
+              <div class="field"><label>Jumlah Dibutuhkan</label><input type="number" placeholder="Contoh: 10"></div>
+              <div class="field"><label>Satuan</label><select><option>Rim</option><option>Unit</option><option>Box</option><option>Buah</option></select></div>
+              <div class="field full-field"><label>Keterangan / Alasan Kebutuhan</label><textarea rows="4" placeholder="Jelaskan kebutuhan barang..."></textarea></div>
+            </div>
+            <div class="form-actions"><button class="secondary-btn" type="button">Simpan Draft</button><a href="#store-manager" class="primary-btn">Kirim Pengajuan →</a></div>
+          </article>
+          <aside class="panel info-panel"><div class="info-icon">i</div><h3>Informasi Periode</h3><p>Pengajuan kebutuhan dilakukan pada tanggal 1–10 setiap periode.</p><div class="info-divider"></div><b>Setelah dikirim</b><p>Pengajuan akan diteruskan kepada Store Manager untuk diperiksa dan diberikan keputusan.</p></aside>
+        </div>
+      </section>
+
+      <section class="page" id="store-manager">
+        <div class="page-heading"><div><p class="eyebrow">STORE MANAGER</p><h1>Pemeriksaan Pengajuan</h1><p class="muted">Tinjau pengajuan dari divisi pada cabang Anda.</p></div><span class="period-pill">Periode November 2026</span></div>
+        <div class="stats-grid compact">
+          <article class="stat-card"><p>Menunggu Ditinjau</p><strong>12</strong></article><article class="stat-card"><p>Disetujui</p><strong>32</strong></article><article class="stat-card"><p>Perlu Revisi</p><strong>4</strong></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h2>Daftar Pengajuan Divisi</h2><p class="muted">Periksa detail kebutuhan sebelum memberikan keputusan.</p></div><input class="search" placeholder="Cari pengajuan..."></div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Divisi</th><th>Barang</th><th>Jumlah</th><th>Kategori</th><th>Status</th><th>Tindakan</th></tr></thead><tbody>
+            <tr><td>#REQ-0261</td><td>Kasir</td><td>Kertas struk</td><td>20 roll</td><td>ATK</td><td><span class="badge waiting">Menunggu</span></td><td><a class="small-action" href="#store-manager">Periksa</a></td></tr>
+            <tr><td>#REQ-0260</td><td>Gudang</td><td>Rak penyimpanan</td><td>2 unit</td><td>Aset</td><td><span class="badge waiting">Menunggu</span></td><td><a class="small-action" href="#store-manager">Periksa</a></td></tr>
+            <tr><td>#REQ-0259</td><td>Administrasi</td><td>Pulpen</td><td>5 box</td><td>ATK</td><td><span class="badge revision">Revisi</span></td><td><a class="small-action" href="#store-manager">Lihat</a></td></tr>
+          </tbody></table></div>
+          <div class="decision-box"><b>Keputusan pengajuan terpilih</b><p class="muted">Store Manager dapat menyetujui, meminta revisi, atau menolak pengajuan.</p><div class="decision-actions"><button class="approve-btn">✓ Setujui</button><button class="revise-btn">↻ Minta Revisi</button><button class="reject-btn">× Tolak</button></div></div>
+        </article>
+      </section>
+
+      <section class="page" id="pemeriksaan-it">
+        <div class="page-heading"><div><p class="eyebrow">IT DEPARTMENT</p><h1>Tiket Cabang & Pemeriksaan Stok</h1><p class="muted">Periksa tiket gabungan cabang dan sesuaikan jumlah berdasarkan stok.</p></div><span class="period-pill">Periode November 2026</span></div>
+        <article class="panel"><div class="panel-heading"><div><h2>Tiket Pengajuan Cabang</h2><p class="muted">Tiket cabang terbentuk otomatis setelah seluruh pengajuan divisi diputuskan Store Manager. Hanya pengajuan yang disetujui yang digabungkan ke dalam tiket.</p></div><span class="badge approved">Tiket terbentuk</span></div>
+          <div class="notice-inline">Tiket ini hanya berisi pengajuan yang telah disetujui Store Manager. Pengajuan yang ditolak atau masih perlu revisi tidak dimasukkan.</div>\n          <div class="ticket-summary"><div><small>Nomor Tiket</small><b>#TKT-BDG-011</b></div><div><small>Cabang</small><b>Bandung</b></div><div><small>Jumlah Pengajuan</small><b>18 item</b></div><div><small>Status</small><b>Periksa stok</b></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Nama Barang</th><th>Kategori</th><th>Jumlah Diajukan</th><th>Stok Tersedia</th><th>Jumlah Disetujui IT</th></tr></thead><tbody>
+            <tr><td>Kertas A4</td><td>ATK</td><td>10 rim</td><td>6 rim</td><td><input class="qty-input" value="6"></td></tr>
+            <tr><td>Pulpen</td><td>ATK</td><td>5 box</td><td>8 box</td><td><input class="qty-input" value="5"></td></tr>
+            <tr><td>Kursi kerja</td><td>Aset</td><td>3 unit</td><td>2 unit</td><td><input class="qty-input" value="2"></td></tr>
+          </tbody></table></div>
+          <div class="form-actions"><span class="muted">Jumlah dapat disesuaikan berdasarkan pemeriksaan stok.</span><a class="primary-btn" href="#persetujuan-akhir">Simpan Pemeriksaan →</a></div>
+        </article>
+      </section>
+
+      <section class="page" id="persetujuan-akhir">
+        <div class="page-heading"><div><p class="eyebrow">IT DEPARTMENT</p><h1>Persetujuan Akhir</h1><p class="muted">Catat persetujuan Finance secara manual dan selesaikan proses di SIPPO.</p></div><span class="period-pill">Tiket #TKT-BDG-011</span></div>
+        <div class="content-grid">
+          <article class="panel wide"><div class="panel-heading"><div><h2>Ringkasan Pemeriksaan</h2><p class="muted">Pastikan data tiket telah diperiksa sebelum persetujuan akhir.</p></div><span class="badge waiting">Menunggu final</span></div>
+            <div class="ticket-summary"><div><small>Cabang</small><b>Bandung</b></div><div><small>Total Item</small><b>18 item</b></div><div><small>Pemeriksaan IT</small><b>Selesai</b></div></div>
+            <div class="field finance-field"><label>Status Persetujuan Finance (dilakukan manual)</label><select><option>Sudah disetujui secara manual</option><option>Belum disetujui</option></select></div>
+            <div class="field finance-field"><label>Catatan Persetujuan</label><textarea rows="3" placeholder="Masukkan catatan atau keterangan persetujuan Finance"></textarea></div>
+            <div class="form-actions"><button class="secondary-btn">Simpan Catatan</button><button class="primary-btn">✓ Setujui Akhir</button></div>
+          </article>
+          <aside class="panel info-panel"><div class="info-icon">i</div><h3>Informasi Proses</h3><p>Persetujuan Finance dilakukan di luar SIPPO. IT hanya mencatat hasil persetujuan tersebut ke dalam sistem.</p><div class="info-divider"></div><b>Dokumen akhir</b><p>Setelah approval final IT, dokumen hasil pengajuan dicetak dan diserahkan kepada Finance serta Procurement. Proses pembayaran Finance dan pembelian oleh Procurement tetap dilakukan di luar SIPPO.</p><button class="secondary-btn full" type="button" onclick="window.print()">▣ Cetak Dokumen</button></aside>
+        </div>
+
+        <article class="panel print-document" id="dokumen-hasil">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">DOKUMEN KELUARAN SIPPO</p>
+              <h2>Pratinjau Dokumen Hasil Pengajuan</h2>
+              <p class="muted">Contoh dokumen setelah pemeriksaan IT dan approval final.</p>
+            </div>
+            <span class="badge approved">Contoh dokumen</span>
+          </div>
+          <div class="document-heading">
+            <h2>RINGKASAN PENGAJUAN KEBUTUHAN OPERASIONAL</h2>
+            <p>Sistem Informasi Pengajuan dan Persetujuan Operasional Supermarket (SIPPO)</p>
+          </div>
+          <div class="document-meta">
+            <div><small>Nomor Tiket</small><b>#TKT-BDG-011</b></div>
+            <div><small>Cabang</small><b>Bandung</b></div>
+            <div><small>Periode</small><b>November 2026</b></div>
+            <div><small>Status</small><b>Menunggu / Sesuai hasil approval final</b></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>No.</th><th>Nama Barang</th><th>Kategori</th><th>Jumlah Diajukan</th><th>Jumlah Disetujui IT</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Kertas A4</td><td>ATK</td><td>10 rim</td><td>6 rim</td></tr>
+                <tr><td>2</td><td>Pulpen</td><td>ATK</td><td>5 box</td><td>5 box</td></tr>
+                <tr><td>3</td><td>Kursi kerja</td><td>Aset</td><td>3 unit</td><td>2 unit</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="document-notes">
+            <p><b>Persetujuan Finance:</b> Dilakukan secara manual di luar SIPPO. Status dan catatan persetujuan dicatat oleh IT.</p>
+            <p><b>Catatan:</b> Dokumen ini menjadi keluaran SIPPO untuk diserahkan kepada Finance dan Procurement. Pembayaran dan proses pembelian tidak dilakukan di dalam SIPPO.</p>
+          </div>
+          <div class="document-signatures">
+            <div><span>Diperiksa oleh,</span><b>IT Department</b></div>
+            <div><span>Persetujuan manual,</span><b>Finance</b></div>
+            <div><span>Dokumen diterima oleh,</span><b>Procurement</b></div>
+          </div>
+          <p class="document-footnote">Data pada pratinjau ini merupakan data contoh untuk kebutuhan prototype UI/UX.</p>
+        </article>
+      </section>
+
+      <section class="page" id="admin">
+        <div class="page-heading"><div><p class="eyebrow">ADMINISTRASI SISTEM</p><h1>Pengelolaan Data</h1><p class="muted">Pengelolaan master data, hak akses, periode pengajuan, dan riwayat aktivitas SIPPO.</p></div><span class="period-pill">Akses Admin</span></div>
+
+        <div class="admin-section-heading"><div><h2>Master Data & Pengaturan</h2><p class="muted">Admin mengelola data pendukung operasional sistem.</p></div></div>
+        <div class="admin-grid">
+          <article class="admin-card"><div class="stat-icon blue">♙</div><h3>Pengguna</h3><p>Tambah, lihat, ubah, dan kelola akun pengguna SIPPO.</p><a href="#admin-users">Kelola pengguna →</a></article>
+          <article class="admin-card"><div class="stat-icon purple">⚿</div><h3>Role & Permission</h3><p>Atur peran dan hak akses User Divisi, Store Manager, IT, Finance, Procurement, Admin, dan Superadmin.</p><a href="#admin-roles">Kelola role →</a></article>
+          <article class="admin-card"><div class="stat-icon green">⌂</div><h3>Cabang</h3><p>Kelola data cabang supermarket yang menggunakan SIPPO.</p><a href="#admin-branches">Kelola cabang →</a></article>
+          <article class="admin-card"><div class="stat-icon orange">▤</div><h3>Divisi</h3><p>Kelola data divisi yang berada pada masing-masing cabang.</p><a href="#admin-divisions">Kelola divisi →</a></article>
+          <article class="admin-card"><div class="stat-icon purple">◷</div><h3>Periode Pengajuan</h3><p>Atur periode pengajuan per cabang, termasuk tanggal input dan jadwal review.</p><a href="#admin-period">Atur periode →</a></article>
+          <article class="admin-card"><div class="stat-icon blue">▧</div><h3>Audit Trail</h3><p>Pantau catatan pelaku, waktu, tindakan, status, dan keterangan aktivitas.</p><a href="#admin-audit">Lihat riwayat →</a></article>
+        </div>
+
+        <article class="panel admin-detail" id="admin-users">
+          <div class="panel-heading"><div><h2>Data Pengguna</h2><p class="muted">Contoh daftar akun dan role pengguna SIPPO.</p></div><button class="primary-btn" type="button">＋ Tambah Pengguna</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Nama Pengguna</th><th>Role</th><th>Cabang</th><th>Divisi</th><th>Status</th></tr></thead><tbody>
+            <tr><td>Andi Pratama</td><td>User Divisi</td><td>Bandung</td><td>Kasir</td><td><span class="badge approved">Aktif</span></td></tr>
+            <tr><td>Budi Santoso</td><td>Store Manager</td><td>Bandung</td><td>—</td><td><span class="badge approved">Aktif</span></td></tr>
+            <tr><td>Citra Lestari</td><td>IT Department</td><td>Lintas cabang</td><td>IT</td><td><span class="badge approved">Aktif</span></td></tr>
+            <tr><td>Admin Demo</td><td>Admin</td><td>Seluruh sistem</td><td>—</td><td><span class="badge approved">Aktif</span></td></tr>
+          </tbody></table></div>
+        </article>
+
+        <article class="panel admin-detail" id="admin-roles">
+          <div class="panel-heading"><div><h2>Role & Permission</h2><p class="muted">Ringkasan pembatasan akses berdasarkan peran dalam SRS.</p></div></div>
+          <p class="muted role-note">Hak akses dibedakan berdasarkan tugas masing-masing. Finance dan Procurement ditampilkan sebagai pihak terkait dokumen/approval manual, bukan sebagai modul pembayaran atau pembelian di SIPPO.</p>\n          <div class="table-wrap"><table><thead><tr><th>Role</th><th>Hak Akses Utama</th></tr></thead><tbody>
+            <tr><td>User Divisi</td><td>Membuat, melihat, mengirim, dan memperbaiki pengajuan divisinya sendiri.</td></tr>
+            <tr><td>Store Manager</td><td>Meninjau, menyetujui, meminta revisi, atau menolak pengajuan pada cabangnya.</td></tr>
+            <tr><td>IT Department / Manager IT</td><td>Memeriksa tiket beberapa cabang, menyesuaikan quantity, mencatat persetujuan Finance, dan approval final.</td></tr>
+            <tr><td>Finance</td><td>Memberikan persetujuan secara manual di luar SIPPO dan menerima dokumen cetak; hasil persetujuan dicatat oleh IT.</td></tr>
+            <tr><td>Procurement</td><td>Menerima dokumen hasil approval final untuk proses pengadaan lanjutan di luar SIPPO; tidak melakukan pembelian melalui SIPPO.</td></tr>
+            <tr><td>Admin</td><td>Mengelola master data, periode, role, cabang, divisi, dan audit trail.</td></tr>
+            <tr><td>Superadmin</td><td>Kendali penuh sistem dengan prosedur khusus untuk perubahan atau penghapusan akunnya.</td></tr>
+          </tbody></table></div>
+        </article>
+
+        <div class="content-grid admin-detail">
+          <article class="panel" id="admin-branches"><div class="panel-heading"><div><h2>Data Cabang</h2><p class="muted">Contoh master data cabang.</p></div><button class="secondary-btn" type="button">＋ Tambah</button></div>
+            <div class="simple-list"><div><b>Cabang Bandung</b><span class="badge approved">Aktif</span></div><div><b>Cabang Cimahi</b><span class="badge approved">Aktif</span></div><div><b>Cabang Garut</b><span class="badge approved">Aktif</span></div></div>
+          </article>
+          <article class="panel" id="admin-divisions"><div class="panel-heading"><div><h2>Data Divisi</h2><p class="muted">Contoh divisi pada cabang.</p></div><button class="secondary-btn" type="button">＋ Tambah</button></div>
+            <div class="simple-list"><div><b>Administrasi</b><span class="muted">Cabang Bandung</span></div><div><b>Kasir</b><span class="muted">Cabang Bandung</span></div><div><b>Gudang</b><span class="muted">Cabang Bandung</span></div></div>
+          </article>
+        </div>
+
+        <article class="panel admin-detail" id="admin-period">
+          <div class="panel-heading"><div><h2>Pengaturan Periode Pengajuan</h2><p class="muted">Periode dapat diatur untuk masing-masing cabang.</p></div><span class="badge approved">Periode aktif</span></div>
+          <div class="period-settings"><div><small>Periode</small><b>November 2026</b></div><div><small>Tanggal input divisi</small><b>1–10 November</b></div><div><small>Mulai review Store Manager</small><b>11 November</b></div><div><small>Cakupan</small><b>Per cabang</b></div></div>
+          <p class="note">Tanggal di atas merupakan contoh tampilan. SRS menetapkan input tanggal 1–10 dan review Store Manager mulai tanggal 11.</p>
+        </article>
+
+        <article class="panel audit-panel admin-detail" id="admin-audit">
+          <div class="panel-heading"><div><h2>Audit Trail</h2><p class="muted">Catatan pelaku, waktu, tindakan, status, dan keterangan aktivitas pengguna.</p></div><input class="search" placeholder="Cari aktivitas..."></div>
+          <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Pengguna</th><th>Role</th><th>Tindakan</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>
+            <tr><td>12 Nov 2026, 09:15</td><td>Budi Santoso</td><td>Store Manager</td><td>Menyetujui pengajuan #REQ-0260</td><td><span class="badge approved">Berhasil</span></td><td>Pengajuan Gudang</td></tr>
+            <tr><td>12 Nov 2026, 08:42</td><td>Andi Pratama</td><td>User Divisi</td><td>Mengirim pengajuan #REQ-0261</td><td><span class="badge approved">Berhasil</span></td><td>Pengajuan ATK</td></tr>
+            <tr><td>11 Nov 2026, 15:20</td><td>Admin Demo</td><td>Admin</td><td>Memperbarui periode cabang</td><td><span class="badge approved">Berhasil</span></td><td>Periode November 2026</td></tr>
+          </tbody></table></div>
+        </article>
+
+        <article class="panel superadmin-notice">
+          <div class="superadmin-symbol">♛</div><div><h2>Ketentuan Akun Superadmin</h2><p class="muted">SRS menetapkan hanya terdapat satu akun Superadmin yang dipegang tim IT. Perubahan atau penghapusan akun ini hanya dapat dilakukan melalui prosedur khusus tim IT, bukan melalui pengelolaan akun biasa.</p></div>
+        </article>
+      </section>
+      <footer class="footer">SIPPO · Prototype Perancangan Antarmuka Aplikasi</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const roleSwitch = document.getElementById('role-switch');
+      if (!roleSwitch) return;
+      const dashboards = document.querySelectorAll('.role-dashboard');
+      const profileName = document.querySelector('.sidebar-bottom .profile b');
+      const profileRole = document.querySelector('.sidebar-bottom .profile small');
+      const topAvatar = document.querySelector('.top-user .avatar');
+      const sideAvatar = document.querySelector('.sidebar-bottom .avatar');
+      const labels = {
+        divisi: ['Pengguna Demo', 'User Divisi', 'UD'],
+        manager: ['Manager Demo', 'Store Manager', 'SM'],
+        it: ['IT Demo', 'IT Department', 'IT'],
+        admin: ['Admin Demo', 'Administrator', 'AD'],
+        superadmin: ['Superadmin Demo', 'Superadmin', 'SA']
+      };
+      function showRole() {
+        const role = roleSwitch.value;
+        dashboards.forEach(panel => {
+          panel.hidden = panel.dataset.role !== role;
+        });
+        const info = labels[role];
+        if (profileName) profileName.textContent = info[0];
+        if (profileRole) profileRole.textContent = info[1];
+        if (topAvatar) topAvatar.textContent = info[2];
+        if (sideAvatar) sideAvatar.textContent = info[2];
+      }
+      roleSwitch.addEventListener('change', showRole);
+      showRole();
+    })();
+  </script>
+</body>
+</html>

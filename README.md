@@ -23,13 +23,16 @@ SIPPO adalah aplikasi yang sedang dibangun untuk mendukung pengajuan dan pengelo
 
 ## Tech stack
 
-| Bagian | Teknologi |
-| --- | --- |
-| Bahasa | TypeScript |
-| Framework | Next.js App Router |
-| Backend dan database | Supabase |
-| Hosting/deploy | Vercel |
-| Package manager | npm |
+| Bagian               | Teknologi                    |
+| -------------------- | ---------------------------- |
+| Bahasa               | TypeScript                   |
+| Framework            | Next.js App Router           |
+| Backend dan database | Supabase                     |
+| Hosting/deploy       | Vercel                       |
+| ORM                  | Prisma 7                     |
+| Styling              | Tailwind CSS v4 + DaisyUI v5 |
+| Test                 | Vitest                       |
+| Package manager      | npm                          |
 
 ## Gambaran arsitektur
 
@@ -44,7 +47,7 @@ flowchart LR
     GH[GitHub repository] -->|Integrasi deploy| V
 ```
 
-Supabase client server-side ada di `src/lib/supabase/server.ts`. Ia membaca URL dan publishable/anon key dari environment saat fungsi dipanggil; tanpa nilai tersebut, aplikasi tetap bisa dibangun, tetapi panggilan ke Supabase akan menampilkan kesalahan konfigurasi. Jangan pernah menaruh `service_role` key di variabel `NEXT_PUBLIC_*` atau mengirimkannya ke browser.
+Supabase client server-side ada di `src/shared/supabase/server.ts`. Ia membaca URL dan publishable/anon key dari environment saat fungsi dipanggil; tanpa nilai tersebut, aplikasi tetap bisa dibangun, tetapi panggilan ke Supabase akan menampilkan kesalahan konfigurasi. Tabel bisnis diakses lewat Prisma (`src/shared/db/prisma.ts`), bukan lewat Supabase client. Jangan pernah menaruh `service_role` key di variabel `NEXT_PUBLIC_*` atau mengirimkannya ke browser.
 
 ## Menjalankan secara lokal
 
@@ -67,7 +70,9 @@ Isi `.env.local` jika project Supabase sudah tersedia:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-publishable-or-anon-key
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+DATABASE_URL=postgresql://postgres.your-project:***@aws-0-region.pooler.supabase.com:6543/postgres
+DIRECT_URL=postgresql://postgres.your-project:***@aws-0-region.pooler.supabase.com:5432/postgres
 ```
 
 Jalankan server pengembangan:
@@ -81,80 +86,45 @@ Buka [http://localhost:3000](http://localhost:3000).
 Perintah lain:
 
 ```bash
-npm run lint
-npm run build
-npm start
+npm run check        # format:check, lint:ci, typecheck, test:ci, build
+npm run test
+npm run format
+npm run db:migrate
+npm run db:deploy
 ```
 
 ## Deploy ke Vercel
 
-1. Import repository `sippo-project/sippo-developer` ke Vercel.
-2. Pilih framework preset **Next.js** (juga dinyatakan di `vercel.json`).
-3. Tambahkan `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY` di Vercel Project Settings → Environment Variables saat integrasi Supabase diperlukan.
-4. Deploy. Vercel dapat membuat preview deployment untuk perubahan branch/PR sesuai integrasi GitHub yang diaktifkan.
+Branch `production` di-deploy sebagai Production dan branch `development` sebagai Preview; branch lain tidak di-deploy. Database: `sippo-prod` untuk production dan `sippo-dev` untuk development. Detail setup, migrasi, dan keep-alive ada di [`docs/standards/DEPLOYMENT.md`](docs/standards/DEPLOYMENT.md).
 
-Jangan commit `.env.local`, token, database password, atau Supabase `service_role` key. Gunakan pengaturan environment Vercel untuk setiap environment.
+Jangan commit `.env.local`, token, database password, atau Supabase `service_role` key.
 
 ## Struktur folder
 
-```text
-sippo-developer/
-├── app/                         # Routing dan kerangka halaman Next.js
-│   ├── layout.tsx               # Root layout dan metadata
-│   ├── page.tsx                 # Route beranda (/)
-│   └── globals.css              # Gaya global
-├── src/
-│   ├── features/                # UI dan logika yang khusus untuk satu fitur
-│   │   └── home/                # Implementasi halaman beranda
-│   │       ├── HomePage.tsx
-│   │       └── HomePage.module.css
-│   └── shared/                  # Kode yang digunakan lintas fitur
-│       ├── components/          # Komponen UI bersama
-│       ├── hooks/               # React hooks bersama
-│       ├── lib/
-│       │   └── supabase/        # Integrasi Supabase server-side
-│       ├── types/               # Tipe TypeScript bersama
-│       └── utils/               # Fungsi utilitas bersama
-├── public/                      # Aset statis
-├── .env.example                 # Template variabel, tanpa kredensial
-├── next.config.ts
-├── package.json
-├── vercel.json
-└── README.md
-```
-
-`app/` berisi file routing sesuai konvensi Next.js. Implementasi fitur ditempatkan di `src/features/<nama-fitur>/`; kode yang benar-benar dipakai lintas fitur masuk ke `src/shared/`. Tambahkan folder fitur seperti `auth/`, `organization/`, `submissions/`, atau `operations/` saat mulai mengerjakannya, bukan sebagai placeholder kosong. Alias `@/` mengarah ke `src/`.
-
-Di dalam sebuah fitur, letakkan komponen, style, dan logika spesifik fitur secara berdekatan. Pindahkan kode ke `shared/` hanya ketika ada pemakaian lintas fitur.
-
-**Konvensi penamaan:** folder fitur menggunakan `kebab-case`; komponen React menggunakan `PascalCase.tsx`; hook menggunakan `useNama.ts`; utilitas dan modul non-React menggunakan `camelCase.ts`.
-
-Contoh pengembangan berikutnya (belum dibuat):
+Aturan lengkap ada di [`docs/standards/frontend/ARCHITECTURE.md`](docs/standards/frontend/ARCHITECTURE.md).
 
 ```text
-src/features/organization/
-├── components/
-├── hooks/
-├── services/
-└── types.ts
+src/
+├── app/                      # Routing tipis: layout, page, loading, error, api/**/route.ts
+├── proxy.ts                  # Next 16 proxy: refresh sesi Supabase
+├── features/<fitur>/         # actions.ts, queries.ts, schemas.ts, components/, index.ts, server.ts
+├── shared/
+│   ├── api/                  # envelope API route
+│   ├── db/prisma.ts          # singleton Prisma (server-only)
+│   ├── lib/                  # cn, action-result
+│   ├── supabase/             # env, client, server, middleware
+│   └── ui/                   # atoms / molecules / organisms
+└── generated/prisma/         # hasil prisma generate (gitignored)
+prisma/                       # schema.prisma, migrations/
+docs/standards/               # standard proyek
 ```
 
-Buat subfolder di dalam fitur hanya saat ada file yang membutuhkannya; tidak perlu membuat struktur kosong terlebih dahulu.
+## Standard pengembangan
 
-**Aturan dependensi:** fitur boleh menggunakan `shared/`, tetapi `shared/` tidak boleh mengimpor dari fitur. Dengan begitu, kode bersama tidak bergantung pada detail satu fitur.
-
-Konfigurasi TypeScript `@/*` menunjuk ke `src/*`; contoh impor: `import { createClient } from "@/shared/lib/supabase/server"`.
-
-#### Lokasi penting
-
-| Jenis kode | Lokasi |
-| --- | --- |
-| URL, layout, metadata | `app/` |
-| Halaman beranda | `src/features/home/` |
-| Fitur domain | `src/features/<nama-fitur>/` |
-| Komponen/hook/utilitas lintas fitur | `src/shared/` |
-| Integrasi Supabase server-side | `src/shared/lib/supabase/` |
-| Gambar dan aset statis | `public/` |
+- [`docs/standards/WORKFLOW.md`](docs/standards/WORKFLOW.md): git, PR, quality gate
+- [`docs/standards/DEPLOYMENT.md`](docs/standards/DEPLOYMENT.md): Vercel + Supabase
+- [`docs/standards/frontend/`](docs/standards/frontend/): UI, struktur folder, form, styling
+- [`docs/standards/backend/`](docs/standards/backend/): Prisma, Supabase, migrasi, Server Action, API route
 
 ## Dokumentasi dan koordinasi
 
@@ -166,8 +136,8 @@ Requirement dan fitur produk mengikuti keputusan tim serta dokumentasi yang dise
 
 ## Kontribusi
 
-Kerjakan perubahan pada branch terpisah dan ajukan Pull Request ke branch integrasi organisasi sesuai aturan tim. Pastikan `npm run lint` dan `npm run build` lolos sebelum meminta review.
+Kerjakan perubahan pada branch terpisah dan ajukan Pull Request ke `development`. Pastikan `npm run check` lolos sebelum meminta review (lihat `docs/standards/WORKFLOW.md`).
 
 ## Lisensi
 
-Repository ini bersifat private dan digunakan oleh tim SIPPO.
+Lisensi belum ditentukan.
