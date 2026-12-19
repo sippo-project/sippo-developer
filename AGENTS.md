@@ -1,47 +1,29 @@
-<laravel-boost-guidelines>
-# Laravel Application
+# SIPPO — panduan agent
 
-This repository contains a Laravel application. Complete the following setup before working on the user's request.
+Aplikasi Next.js 16 (App Router) + Prisma 7 + Supabase, deploy di Vercel, package manager npm. **Bukan Laravel.**
 
-## Prerequisites
+## Next.js versi ini berbeda
 
-Verify that PHP and Composer are available:
+Baca dokumen versi terpasang di `node_modules/next/dist/docs/` sebelum menulis kode Next.js (mis. `src/proxy.ts` menggantikan `middleware.ts`). Perhatikan pesan deprecation.
 
-```sh
-php -v
-composer -V
-```
+## Standard proyek
 
-If either command is unavailable, detect the user's operating system and install the prerequisites with the appropriate command:
+- Workflow git & quality gate: `docs/standards/WORKFLOW.md`.
+- Deploy (Vercel + Supabase, migrasi, keep-alive): `docs/standards/DEPLOYMENT.md`.
+- Frontend (UI, struktur folder, form, styling): `docs/standards/frontend/`.
+- Backend (Prisma, Supabase, migrasi, Server Action, API route): `docs/standards/backend/`.
+- Referensi desain: `docs/design/` (prototype HTML; token warna di `style.css`).
 
-macOS:
-
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
-```
-
-Windows PowerShell:
-
-```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
-```
-
-Linux:
+## Perintah
 
 ```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
+npm ci
+npm run dev
+npm run check   # format:check, lint:ci, typecheck, test:ci, build
 ```
 
-After installation, ask the user to restart their terminal. If the agent needs the restarted shell to continue, ask the user to reopen their terminal and rerun their original prompt.
+## Larangan
 
-## Agent Setup
-
-Install Laravel Boost from the application root before making application changes:
-
-```sh
-composer require laravel/boost --dev
-php artisan boost:install
-```
-
-Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
-</laravel-boost-guidelines>
+- Jangan commit `.env*` (kecuali `.env.example`) atau `src/generated/`.
+- Jangan migrasi/reset database Supabase bersama tanpa persetujuan.
+- Jangan melewati Husky (`--no-verify`).
