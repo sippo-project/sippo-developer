@@ -10,7 +10,8 @@
     "test": "vitest",
     "test:ci": "vitest run --coverage",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "lint:ci": "eslint . --max-warnings 0"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",
