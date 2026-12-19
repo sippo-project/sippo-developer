@@ -13,7 +13,10 @@ Baca dokumen versi terpasang di `node_modules/next/dist/docs/` sebelum memakai A
 ## Styling
 
 - Tailwind CSS v4 (`@import 'tailwindcss'`, tanpa `tailwind.config.js`) + DaisyUI v5 (`@plugin 'daisyui'`).
-- Tema `sippo` di `src/app/globals.css`; token dari `docs/design/style.css`. Warna tambahan via `@theme` (mis. `text-muted`).
+- Tema `sippo` di `src/app/globals.css`; token dari `docs/design/style.css`. Warna tambahan via `@theme` (mis. `text-muted`, `bg-tone-blue`, `bg-status-waiting`), dikelompokkan per peran (sidebar, field, table, tone, status).
+- Ukuran teks kecil prototype: `text-micro` (9px), `text-tiny` (10px), `text-caption` (11px), plus `text-title` (15px), `text-heading` (17px), `text-display` (27px).
+- Breakpoint `md` = 761px dan `lg` = 1051px (mengikuti prototype), bukan default Tailwind.
+- Ikon: `lucide-react` ^1.94 — 16px inline, 20px nav/toolbar, 24px aksi.
 - Font: DM Sans (`font-sans`, body) dan Manrope (`font-heading`) via `next/font/google` di `src/app/layout.tsx`.
 - `cn()` dari `@/shared/lib/cn` untuk menggabungkan class.
 

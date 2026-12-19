@@ -15,7 +15,10 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: 'SIPPO — Sistem Informasi Pengajuan dan Pengelolaan Operasional',
+  title: {
+    template: '%s · SIPPO',
+    default: 'SIPPO — Sistem Informasi Pengajuan dan Pengelolaan Operasional',
+  },
   description:
     'SIPPO sedang dibangun untuk mendukung pengajuan dan pengelolaan operasional dalam satu alur yang jelas.',
 };
@@ -27,7 +30,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       data-theme='sippo'
       className={`${dmSans.variable} ${manrope.variable}`}
     >
-      <body>{children}</body>
+      <body className='bg-base-200 font-sans text-sm text-base-content antialiased'>
+        {children}
+      </body>
     </html>
   );
 }
