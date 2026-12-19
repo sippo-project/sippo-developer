@@ -158,8 +158,8 @@
   body:has([data-print-root]) * {
     visibility: hidden !important;
   }
-  [data-print-root],
-  [data-print-root] * {
+  body:has([data-print-root]) [data-print-root],
+  body:has([data-print-root]) [data-print-root] * {
     visibility: visible !important;
   }
   [data-print-root] {
