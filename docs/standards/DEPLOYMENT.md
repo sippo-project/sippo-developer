@@ -1,0 +1,60 @@
+# Deployment (Vercel Hobby + Supabase Free)
+
+Target biaya: **Rp0**. Semua batas di bawah adalah batas paket gratis; melewatinya berarti harus upgrade.
+
+## Peta environment
+
+| Branch        | Vercel                                               | Supabase            | Secret / env                    |
+| ------------- | ---------------------------------------------------- | ------------------- | ------------------------------- |
+| `production`  | Production deployment                                | `sippo-prod`        | Vercel env scope **Production** |
+| `development` | Preview deployment (URL tetap per branch)            | `sippo-dev`         | Vercel env scope **Preview**    |
+| branch lain   | tidak deploy (`vercel.json` `git.deploymentEnabled`) | lokal → `sippo-dev` | `.env.local`                    |
+
+- Production Branch di Vercel Project Settings → Git = `production`.
+- Repo `sippo-project/sippo-developer` **public**: syarat Vercel Hobby untuk repo milik GitHub organization dan agar commit semua anggota bisa memicu deploy. Karena public, **jangan pernah commit secret**.
+- Vercel Hobby hanya untuk penggunaan non-komersial.
+
+## Environment variable
+
+| Variabel                                                  | Vercel Production                     | Vercel Preview  | GitHub                                                          |
+| --------------------------------------------------------- | ------------------------------------- | --------------- | --------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`                                | sippo-prod                            | sippo-dev       | —                                                               |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY`                           | sippo-prod                            | sippo-dev       | —                                                               |
+| `DATABASE_URL` (pooler transaction, 6543)                 | sippo-prod                            | sippo-dev       | —                                                               |
+| `DIRECT_URL` (pooler session, 5432)                       | **tidak diisi** (build tidak migrate) | **tidak diisi** | Environment secret `DIRECT_URL` di `development` & `production` |
+| `SUPABASE_DEV_DATABASE_URL`, `SUPABASE_PROD_DATABASE_URL` | —                                     | —               | Repository secret (keep-alive)                                  |
+
+`DIRECT_URL` memakai Supavisor **session mode** (host pooler, port 5432), bukan `db.<ref>.supabase.co`, karena direct connection Supabase Free hanya IPv6 dan runner GitHub Actions tidak mendukung IPv6.
+
+## Build
+
+Vercel menjalankan `npm run build` → `prebuild` (`prisma generate`) → `next build`. Build tidak menyentuh database.
+
+## Migrasi database
+
+1. Developer membuat migrasi di lokal terhadap `sippo-dev`: `npm run db:migrate -- --name <nama>`; commit `prisma/migrations/**`.
+2. Setelah PR merge ke `development`: GitHub → Actions → **DB migrate** → Run workflow → `development`.
+3. Rilis: sebelum merge PR `development → production`, jalankan **DB migrate** → `production` (butuh approval reviewer environment `production`). Workflow meng-checkout branch sesuai environment.
+4. Migrasi harus kompatibel mundur (expand → deploy kode → contract) karena ada jeda antara migrasi dan deploy kode.
+5. Perubahan destruktif: siapkan `down.sql` dan backup manual dulu (Free **tanpa backup otomatis**): `pg_dump "$DIRECT_URL" -Fc -f backup-<tanggal>.dump` di mesin maintainer, file jangan di-commit.
+
+## Keep-alive
+
+Project Supabase Free di-pause setelah 1 minggu tidak aktif. Workflow **Supabase keep-alive** menjalankan `select 1` ke `sippo-dev` dan `sippo-prod` setiap Senin & Kamis 08:00 WIB.
+
+- Workflow terjadwal hanya berjalan dari default branch (`development`).
+- GitHub menonaktifkan workflow terjadwal di repo public setelah 60 hari tanpa aktivitas repo; aktifkan lagi dari tab Actions.
+- Bila tetap ter-pause: Supabase dashboard → project → **Restore**.
+
+## Batas paket gratis
+
+| Layanan        | Batas utama                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------- |
+| Supabase Free  | DB 500 MB, storage 1 GB, egress 5 GB, 50.000 MAU, 2 project aktif, tanpa backup, pause setelah 1 minggu |
+| Vercel Hobby   | non-komersial, tanpa kolaborasi repo private, kuota bandwidth/function sesuai halaman pricing Vercel    |
+| GitHub Actions | gratis tanpa batas menit untuk repo public                                                              |
+
+## Rollback
+
+- Kode: Vercel → Deployments → pilih deployment production sebelumnya → **Promote to Production** (atau revert commit di `production`).
+- Database: jalankan `down.sql` migrasi terkait (lihat `backend/RULES.md`) setelah backup.
