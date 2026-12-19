@@ -15,7 +15,7 @@ export function Textarea({
     <textarea
       aria-invalid={invalid || undefined}
       className={cn(
-        'textarea min-h-0 resize-y rounded-field px-3 py-[11px] leading-[normal]',
+        'textarea min-h-0 resize-y rounded-field px-3 py-[11px] align-baseline leading-[normal]',
         fieldBaseClass,
         invalid && fieldErrorClass,
         className

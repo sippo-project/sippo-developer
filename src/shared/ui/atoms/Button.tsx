@@ -25,7 +25,7 @@ export function buttonClassName({
   className,
 }: ButtonStyleOptions): string {
   return cn(
-    'btn h-auto min-h-0 gap-1.5 rounded-field border-0 px-[15px] py-[11px] font-sans text-caption leading-[normal] font-bold no-underline shadow-none',
+    'btn h-auto min-h-0 gap-1.5 rounded-field border-0 px-[15px] py-[11px] font-sans text-caption leading-[normal] font-bold no-underline shadow-none [&>svg]:-my-px',
     variantClass[variant],
     fullWidth && 'w-full',
     className
