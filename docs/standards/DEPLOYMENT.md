@@ -4,15 +4,26 @@ Target biaya: **Rp0**. Semua batas di bawah adalah batas paket gratis; melewatin
 
 ## Peta environment
 
-| Branch        | Vercel                                               | Supabase            | Secret / env                    |
-| ------------- | ---------------------------------------------------- | ------------------- | ------------------------------- |
-| `production`  | Production deployment                                | `sippo-prod`        | Vercel env scope **Production** |
-| `development` | Preview deployment (URL tetap per branch)            | `sippo-dev`         | Vercel env scope **Preview**    |
-| branch lain   | tidak deploy (`vercel.json` `git.deploymentEnabled`) | lokal → `sippo-dev` | `.env.local`                    |
+| Branch        | Vercel                                               | URL                               | Supabase            | Secret / env                    |
+| ------------- | ---------------------------------------------------- | --------------------------------- | ------------------- | ------------------------------- |
+| `production`  | Production deployment                                | `https://sippo-id.vercel.app`     | `sippo-prod`        | Vercel env scope **Production** |
+| `development` | Preview deployment (domain tetap per branch)         | `https://dev-sippo-id.vercel.app` | `sippo-dev`         | Vercel env scope **Preview**    |
+| branch lain   | tidak deploy (`vercel.json` `git.deploymentEnabled`) | —                                 | lokal → `sippo-dev` | `.env.local`                    |
 
-- Production Branch di Vercel Project Settings → Git = `production`.
+- Vercel project: team `SIPPO` (slug `sippo2`), project `sippo-developer`. Production Branch = `production`, diatur di Project Settings → **Environments → Production → Branch Tracking** (tidak bisa diubah lewat API di Hobby).
+- Domain `*.vercel.app` ditambahkan di Project Settings → **Domains**; `dev-sippo-id.vercel.app` diikat ke branch `development`. Nama bebas `*.vercel.app` bisa sudah dipakai akun lain (mis. `sippo.vercel.app`).
+- **Vercel Authentication (deployment protection) sengaja dimatikan** agar Preview dapat dibuka publik tanpa login Vercel. Konsekuensinya setiap deployment Preview terbuka untuk siapa saja yang tahu URL-nya: jangan menaruh data rahasia di halaman yang belum dilindungi aplikasi.
 - Repo `sippo-project/sippo-developer` **public**: syarat Vercel Hobby untuk repo milik GitHub organization dan agar commit semua anggota bisa memicu deploy. Karena public, **jangan pernah commit secret**.
 - Vercel Hobby hanya untuk penggunaan non-komersial.
+
+## Supabase
+
+| Project      | Ref                    | Region           |
+| ------------ | ---------------------- | ---------------- |
+| `sippo-dev`  | `jmklvsamjazutmlijvel` | `ap-northeast-1` |
+| `sippo-prod` | `rczcixiqaoqjigfqagon` | `ap-south-1`     |
+
+Region kedua project berbeda dan tidak bisa diubah setelah project dibuat. Host pooler yang dipakai: `aws-0-<region>.pooler.supabase.com` (pola `aws-1-…` ditolak untuk project ini). Ambil string koneksi dari dashboard → **Connect**, jangan menebak host.
 
 ## Environment variable
 
@@ -23,6 +34,8 @@ Target biaya: **Rp0**. Semua batas di bawah adalah batas paket gratis; melewatin
 | `DATABASE_URL` (pooler transaction, 6543)                 | sippo-prod                            | sippo-dev       | —                                                               |
 | `DIRECT_URL` (pooler session, 5432)                       | **tidak diisi** (build tidak migrate) | **tidak diisi** | Environment secret `DIRECT_URL` di `development` & `production` |
 | `SUPABASE_DEV_DATABASE_URL`, `SUPABASE_PROD_DATABASE_URL` | —                                     | —               | Repository secret (keep-alive)                                  |
+
+URI database harus berupa satu baris `postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:<port>/postgres`, tanpa kutip dan tanpa spasi; karakter khusus di password di-URL-encode (`@` → `%40`). Nilai yang salah bentuk membuat `prisma migrate` gagal dengan `P1013` dan keep-alive jatuh ke socket lokal.
 
 `DIRECT_URL` memakai Supavisor **session mode** (host pooler, port 5432), bukan `db.<ref>.supabase.co`, karena direct connection Supabase Free hanya IPv6 dan runner GitHub Actions tidak mendukung IPv6.
 

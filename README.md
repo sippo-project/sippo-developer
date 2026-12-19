@@ -95,7 +95,7 @@ npm run db:deploy
 
 ## Deploy ke Vercel
 
-Branch `production` di-deploy sebagai Production dan branch `development` sebagai Preview; branch lain tidak di-deploy. Database: `sippo-prod` untuk production dan `sippo-dev` untuk development. Detail setup, migrasi, dan keep-alive ada di [`docs/standards/DEPLOYMENT.md`](docs/standards/DEPLOYMENT.md).
+Branch `production` di-deploy sebagai Production (https://sippo-id.vercel.app) dan branch `development` sebagai Preview (https://dev-sippo-id.vercel.app); branch lain tidak di-deploy. Database: `sippo-prod` untuk production dan `sippo-dev` untuk development. Detail setup, migrasi, dan keep-alive ada di [`docs/standards/DEPLOYMENT.md`](docs/standards/DEPLOYMENT.md).
 
 Jangan commit `.env.local`, token, database password, atau Supabase `service_role` key.
 
