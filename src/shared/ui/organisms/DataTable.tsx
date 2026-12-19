@@ -1,10 +1,18 @@
 import { cn } from '@/shared/lib/cn';
+import { Badge } from '../atoms';
+import type { BadgeTone } from '../atoms';
 import type { ReactNode } from 'react';
+
+/** Nilai sel status; dirender sebagai Badge oleh sel default. */
+export interface StatusValue {
+  tone: BadgeTone;
+  label: string;
+}
 
 export interface DataTableColumn<T> {
   key: string;
   header: string;
-  /** Default: nilai `row[key]`. */
+  /** Default: `row[key]` (string/number, atau StatusValue → Badge). */
   cell?: (row: T, index: number) => ReactNode;
 }
 
@@ -16,9 +24,22 @@ interface DataTableProps<T> {
   className?: string;
 }
 
+function isStatusValue(value: unknown): value is StatusValue {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'tone' in value &&
+    'label' in value
+  );
+}
+
 function defaultCell<T>(row: T, key: string): ReactNode {
   const value = (row as Record<string, unknown>)[key];
-  return typeof value === 'string' || typeof value === 'number' ? value : null;
+  if (typeof value === 'string' || typeof value === 'number') return value;
+  if (isStatusValue(value)) {
+    return <Badge tone={value.tone}>{value.label}</Badge>;
+  }
+  return null;
 }
 
 /** Tabel data berbasis komponen `table` daisyUI (.table-wrap table). */

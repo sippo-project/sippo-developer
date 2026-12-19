@@ -31,6 +31,17 @@ describe('DataTable', () => {
     expect(screen.getByText('5 unit')).toBeInTheDocument();
   });
 
+  it('merender StatusValue sebagai badge', () => {
+    render(
+      <DataTable
+        columns={[{ key: 'status', header: 'Status' }]}
+        rows={[{ id: '1', status: { tone: 'waiting', label: 'Menunggu' } }]}
+        getRowKey={(row) => row.id}
+      />
+    );
+    expect(screen.getByText('Menunggu')).toHaveClass('badge');
+  });
+
   it('menampilkan pesan kosong', () => {
     render(
       <DataTable
