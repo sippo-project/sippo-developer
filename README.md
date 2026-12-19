@@ -23,13 +23,13 @@ SIPPO adalah aplikasi yang sedang dibangun untuk mendukung pengajuan dan pengelo
 
 ## Tech stack
 
-| Bagian | Teknologi |
-| --- | --- |
-| Bahasa | TypeScript |
-| Framework | Next.js App Router |
-| Backend dan database | Supabase |
-| Hosting/deploy | Vercel |
-| Package manager | npm |
+| Bagian               | Teknologi          |
+| -------------------- | ------------------ |
+| Bahasa               | TypeScript         |
+| Framework            | Next.js App Router |
+| Backend dan database | Supabase           |
+| Hosting/deploy       | Vercel             |
+| Package manager      | npm                |
 
 ## Gambaran arsitektur
 
@@ -147,14 +147,14 @@ Konfigurasi TypeScript `@/*` menunjuk ke `src/*`; contoh impor: `import { create
 
 #### Lokasi penting
 
-| Jenis kode | Lokasi |
-| --- | --- |
-| URL, layout, metadata | `app/` |
-| Halaman beranda | `src/features/home/` |
-| Fitur domain | `src/features/<nama-fitur>/` |
-| Komponen/hook/utilitas lintas fitur | `src/shared/` |
-| Integrasi Supabase server-side | `src/shared/lib/supabase/` |
-| Gambar dan aset statis | `public/` |
+| Jenis kode                          | Lokasi                       |
+| ----------------------------------- | ---------------------------- |
+| URL, layout, metadata               | `app/`                       |
+| Halaman beranda                     | `src/features/home/`         |
+| Fitur domain                        | `src/features/<nama-fitur>/` |
+| Komponen/hook/utilitas lintas fitur | `src/shared/`                |
+| Integrasi Supabase server-side      | `src/shared/lib/supabase/`   |
+| Gambar dan aset statis              | `public/`                    |
 
 ## Dokumentasi dan koordinasi
 
