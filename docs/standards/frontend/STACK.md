@@ -2,7 +2,7 @@
 
 | Tech            | Versi                                     | Catatan                                                                      |
 | --------------- | ----------------------------------------- | ---------------------------------------------------------------------------- |
-| Next.js         | 16.4.3                                    | App Router, `cacheComponents`, `partialPrefetching` (lihat `next.config.ts`) |
+| Next.js         | 16.5.3                                    | App Router, `cacheComponents`, `partialPrefetching` (lihat `next.config.ts`) |
 | React           | 19.3.0                                    | Server Component default                                                     |
 | TypeScript      | ^5                                        | `strict: true`, `moduleResolution: bundler`                                  |
 | Node            | 22 (CI, `.nvmrc`), `>=20.9.0` (`engines`) |                                                                              |
