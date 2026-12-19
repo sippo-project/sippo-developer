@@ -6,7 +6,7 @@ export type InputSize = 'md' | 'search' | 'qty';
 
 const sizeClass: Record<InputSize, string> = {
   md: 'h-10 rounded-field px-3',
-  search: 'h-[35px] max-w-[190px] rounded-field px-[11px]',
+  search: 'h-9 max-w-[190px] rounded-field px-[11px]',
   qty: 'h-8 w-[75px] rounded-[6px] px-[7px]',
 };
 

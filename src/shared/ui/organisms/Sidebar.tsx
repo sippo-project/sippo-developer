@@ -60,7 +60,7 @@ export function Sidebar({ brand, navLabel, navItems, footer }: SidebarProps) {
               )}
             >
               <span
-                className='flex h-[22px] w-[18px] items-center justify-center'
+                className='flex h-6 w-[18px] items-center justify-center md:h-[22px]'
                 aria-hidden='true'
               >
                 {item.icon}

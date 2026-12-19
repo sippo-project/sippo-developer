@@ -51,7 +51,7 @@ export function AdminOverview() {
           <Crown size={20} />
         </IconBox>
         <div>
-          <PanelTitle>Ketentuan Akun Superadmin</PanelTitle>
+          <PanelTitle className='mt-px'>Ketentuan Akun Superadmin</PanelTitle>
           <p className='leading-[1.55] text-muted'>
             SRS menetapkan hanya terdapat satu akun Superadmin yang dipegang tim
             IT. Perubahan atau penghapusan akun ini hanya dapat dilakukan

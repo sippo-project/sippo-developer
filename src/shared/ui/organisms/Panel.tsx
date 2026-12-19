@@ -40,9 +40,17 @@ export function PanelHeading({
   );
 }
 
-export function PanelTitle({ children }: { children: ReactNode }) {
+export function PanelTitle({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <h2 className='mb-[5px] font-heading text-title font-bold'>{children}</h2>
+    <h2 className={cn('mb-[5px] font-heading text-title font-bold', className)}>
+      {children}
+    </h2>
   );
 }
 
