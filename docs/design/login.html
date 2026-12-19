@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login SIPPO</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { margin: 0; min-height: 100vh; }
+    .login-screen { display: flex !important; min-height: 100vh; }
+    .login-card { margin: auto; }
+  </style>
+</head>
+<body>
+  <section class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">S</div>
+      <p class="eyebrow">SISTEM INFORMASI PENGAJUAN DAN PERSETUJUAN</p>
+      <h1>Masuk ke SIPPO</h1>
+      <p class="muted">Silakan masuk menggunakan akun yang telah terdaftar.</p>
+
+      <form action="index.html#dashboard" method="get">
+        <label for="username">Nama Pengguna</label>
+        <input id="username" name="username" type="text" placeholder="Masukkan nama pengguna" required>
+
+        <label for="password">Kata Sandi</label>
+        <input id="password" name="password" type="password" placeholder="Masukkan kata sandi" required>
+
+        <button class="primary-btn full" type="submit">Masuk</button>
+      </form>
+      <p class="tiny muted">Prototype UI/UX — data dan akun pada tampilan ini merupakan contoh.</p>
+    </div>
+  </section>
+</body>
+</html>
