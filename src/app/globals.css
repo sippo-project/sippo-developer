@@ -27,38 +27,154 @@
   --color-warning-content: #ffffff;
   --color-error: #c34b4b;
   --color-error-content: #ffffff;
+  --radius-field: 7px;
+  --radius-box: 12px;
+  --radius-selector: 20px;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
 
 @theme {
-  --color-muted: #78879a;
   --font-sans: var(--font-dm-sans), Arial, sans-serif;
   --font-heading: var(--font-manrope), var(--font-dm-sans), sans-serif;
+
+  /* Breakpoint prototype (max-width 760px dan 1050px), mobile-first. */
+  --breakpoint-md: 761px;
+  --breakpoint-lg: 1051px;
+
+  /* Skala teks prototype; 12px = text-xs, 14px = text-sm. */
+  --text-micro: 9px;
+  --text-tiny: 10px;
+  --text-caption: 11px;
+  --text-title: 15px;
+  --text-heading: 17px;
+  --text-display: 27px;
+  /* Prototype memakai line-height normal (bawaan browser), bukan skala Tailwind. */
+  --text-xs--line-height: normal;
+  --text-sm--line-height: normal;
+
+  /* Teks */
+  --color-muted: #78879a;
+  --color-subtle: #9aa6b4;
+  --color-faint: #a4afbb;
+  --color-body: #455468;
+  --color-strong: #34445a;
+  --color-topbar: #66758a;
+  --color-breadcrumb: #a2adba;
+  --color-info-text: #718096;
+  --color-card-text: #7b899a;
+  --color-doc-text: #667085;
+  --color-doc-faint: #7b8794;
+  --color-notice-text: #526174;
+
+  /* Permukaan & garis */
+  --color-line: #e8edf3;
+  --color-line-soft: #eef1f5;
+  --color-line-info: #e5ebf4;
+  --color-line-doc: #dfe5ec;
+  --color-line-doc-soft: #e5eaf0;
+  --color-line-notice: #dce5f0;
+  --color-surface-soft: #f8fafd;
+  --color-surface-doc: #f8fafc;
+  --color-surface-notice: #f4f7fb;
+  --color-surface-info: #f9fbff;
+  --color-border-info: #e2eafa;
+  --color-surface-super: #fbf9ff;
+  --color-border-super: #e9e0fa;
+  --color-btn-secondary: #f0f3f8;
+  --color-btn-secondary-content: #536276;
+  --color-primary-hover: #1f54c2;
+  --color-login-from: #edf3ff;
+  --color-login-to: #f8faff;
+  --color-brand-from: #5b91ff;
+  --color-status-online: #24a879;
+
+  /* Sidebar */
+  --color-sidebar-link: #bdc9da;
+  --color-sidebar-sub: #aebbd0;
+  --color-sidebar-label: #8497b2;
+  --color-sidebar-logout: #c2ccda;
+
+  /* Field */
+  --color-field-border: #dfe6ef;
+  --color-field-focus: #78a0ef;
+  --color-field-label: #526176;
+  --color-placeholder: #757575;
+
+  /* Tabel */
+  --color-table-head: #8a98a9;
+
+  /* Avatar & pill */
+  --color-avatar: #dce8ff;
+  --color-avatar-content: #2856a4;
+  --color-pill: #eaf1ff;
+  --color-pill-content: #315eaf;
+
+  /* Tone ikon (.stat-icon) */
+  --color-tone-blue: #eaf1ff;
+  --color-tone-blue-content: #3167cf;
+  --color-tone-orange: #fff4e5;
+  --color-tone-orange-content: #bd791b;
+  --color-tone-green: #e6f6ef;
+  --color-tone-green-content: #16865c;
+  --color-tone-red: #fff0ef;
+  --color-tone-red-content: #c34b4b;
+  --color-tone-purple: #f1ebff;
+  --color-tone-purple-content: #7652b9;
+  --color-tone-info: #e7efff;
+  --color-tone-info-content: #3267ca;
+
+  /* Status badge */
+  --color-status-waiting: #fff4df;
+  --color-status-waiting-content: #b5791b;
+  --color-status-approved: #e5f6ee;
+  --color-status-approved-content: #16865c;
+  --color-status-revision: #fff0ed;
+  --color-status-revision-content: #c45a48;
+
+  /* Tombol keputusan */
+  --color-action-revise-content: #a76a13;
+  --color-action-reject-content: #c34b48;
+
+  --shadow-card: 0 3px 12px #203b5a05;
+  --shadow-login: 0 20px 60px #1c3e7014;
+  --shadow-brand: 0 8px 20px #2864dc33;
+  --shadow-focus: 0 0 0 3px #eaf1ff;
 }
 
-/* Legacy global rules (sebelum Tailwind). Hapus saat HomePage dimigrasi. */
 @layer base {
-  :root {
-    color-scheme: light;
-    background: #f7f8f4;
-    color: #18251f;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
   html {
+    line-height: normal;
     scroll-behavior: smooth;
   }
   body {
-    margin: 0;
     min-height: 100vh;
   }
-  a:focus-visible {
-    outline: 3px solid #72953c;
-    outline-offset: 4px;
+}
+
+/* Cetak hanya dokumen hasil (padanan #dokumen-hasil di docs/design/style.css). */
+@media print {
+  body:has([data-print-root]) * {
+    visibility: hidden !important;
   }
-  ::selection {
-    background: #d9edae;
-    color: #173d32;
+  body:has([data-print-root]) [data-print-root],
+  body:has([data-print-root]) [data-print-root] * {
+    visibility: visible !important;
+  }
+  [data-print-root] {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  [data-print-root] [data-print-hide] {
+    display: none !important;
+  }
+  [data-print-root] .overflow-x-auto {
+    overflow: visible !important;
   }
 }

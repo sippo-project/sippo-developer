@@ -22,7 +22,8 @@
 
 - Utility Tailwind + komponen DaisyUI (`btn`, `input`, `card`, `modal`, `badge`, `table`).
 - Warna hanya dari token tema (`bg-primary`, `text-base-content`, `text-muted`); jangan hex langsung di className.
-- CSS Modules tidak dipakai untuk kode baru. `src/features/home/HomePage.module.css` adalah legacy dan dimigrasi bertahap.
+- CSS Modules tidak dipakai. Nilai visual yang berulang (warna, radius, ukuran teks kecil) didefinisikan sebagai token di `src/app/globals.css`, lalu dipakai lewat atom `src/shared/ui`.
+- Ikon dari `lucide-react`.
 - Ukuran ikon: 16px inline, 20px toolbar, 24px aksi.
 
 ## Komponen shared (`src/shared/ui`)
