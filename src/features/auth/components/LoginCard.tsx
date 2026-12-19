@@ -41,9 +41,6 @@ export function LoginCard() {
             Masuk
           </Button>
         </form>
-        <p className='leading-[1.55] text-muted'>
-          Prototype UI/UX — data dan akun pada tampilan ini merupakan contoh.
-        </p>
       </div>
     </section>
   );

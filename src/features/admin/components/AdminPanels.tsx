@@ -25,7 +25,7 @@ export function UsersPanel() {
   return (
     <Panel
       title='Data Pengguna'
-      description='Contoh daftar akun dan role pengguna SIPPO.'
+      description='Daftar akun dan role pengguna SIPPO.'
       action={<Button>{plusIcon} Tambah Pengguna</Button>}
     >
       <DataTable
@@ -61,7 +61,7 @@ export function BranchesPanel() {
   return (
     <Panel
       title='Data Cabang'
-      description='Contoh master data cabang.'
+      description='Master data cabang.'
       action={<Button variant='secondary'>{plusIcon} Tambah</Button>}
     >
       <SimpleList
@@ -78,7 +78,7 @@ export function DivisionsPanel() {
   return (
     <Panel
       title='Data Divisi'
-      description='Contoh divisi pada cabang.'
+      description='Divisi pada masing-masing cabang.'
       action={<Button variant='secondary'>{plusIcon} Tambah</Button>}
     >
       <SimpleList
@@ -102,8 +102,8 @@ export function PeriodPanel() {
     >
       <KeyValueGrid variant='grid' items={PERIOD_SETTINGS} />
       <Note>
-        Tanggal di atas merupakan contoh tampilan. SRS menetapkan input tanggal
-        1–10 dan review Store Manager mulai tanggal 11.
+        Input pengajuan divisi tanggal 1–10 dan review Store Manager mulai
+        tanggal 11.
       </Note>
     </Panel>
   );

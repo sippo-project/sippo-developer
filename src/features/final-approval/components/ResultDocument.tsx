@@ -15,10 +15,10 @@ export function ResultDocument() {
       data-print-root
       eyebrow={<Eyebrow>DOKUMEN KELUARAN SIPPO</Eyebrow>}
       title='Pratinjau Dokumen Hasil Pengajuan'
-      description='Contoh dokumen setelah pemeriksaan IT dan approval final.'
+      description='Dokumen hasil setelah pemeriksaan IT dan approval final.'
       action={
         <span data-print-hide>
-          <Badge tone='approved'>Contoh dokumen</Badge>
+          <Badge tone='approved'>Pratinjau</Badge>
         </span>
       }
     >
@@ -58,10 +58,6 @@ export function ResultDocument() {
           </div>
         ))}
       </div>
-      <p className='mb-[11px] text-center text-caption text-doc-faint'>
-        Data pada pratinjau ini merupakan data contoh untuk kebutuhan prototype
-        UI/UX.
-      </p>
     </Panel>
   );
 }

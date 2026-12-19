@@ -23,7 +23,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
           </>
         }
         topbarEnd={<TopbarUser />}
-        footerText='SIPPO · Prototype Perancangan Antarmuka Aplikasi'
+        footerText='SIPPO · Sistem Informasi Pengajuan dan Persetujuan Operasional'
       >
         {children}
       </AppShell>

@@ -44,7 +44,7 @@ export function KeyValueGrid({
       {items.map((item) => (
         <div key={item.label} className={itemClass[variant]}>
           <dt className={cn('block', labelClass[variant])}>{item.label}</dt>
-          {/* Prototype: <b> inline di dalam div 14px, jadi tinggi baris ikut 14px. */}
+          {/* Desain: <b> inline di dalam div 14px, jadi tinggi baris ikut 14px. */}
           <dd className={variant === 'bordered' ? 'text-xs font-bold' : ''}>
             {variant === 'bordered' ? (
               item.value
